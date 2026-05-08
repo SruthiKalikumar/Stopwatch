@@ -1,0 +1,184 @@
+/* ===== BACKGROUND ANIMATION ===== */
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  height: 100vh;
+
+  background: 
+  linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.8)),
+    url("https://images.unsplash.com/photo-1518546305927-5a555bb7020d");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ===== CARD ===== */
+.card {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(20px);
+  padding: 30px;
+  border-radius: 20px;
+  text-align: center;
+  width: 90%;
+  max-width: 400px;
+  color: white;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+}
+
+/* ===== PROGRESS RING ===== */
+.progress-container {
+  position: relative;
+  width: 220px;
+  height: 220px;
+  margin: 20px auto;
+}
+
+.progress-ring {
+  transform: rotate(-90deg);
+}
+
+.progress-ring-bg {
+  fill: none;
+  stroke: rgba(255,255,255,0.2);
+  stroke-width: 10;
+}
+
+.progress-ring-circle {
+  fill: none;
+  stroke: #00c6ff;
+  stroke-width: 10;
+  stroke-linecap: round;
+  stroke-dasharray: 628;
+  stroke-dashoffset: 628;
+  transition: stroke-dashoffset 0.1s linear;
+}
+
+/* ===== TIMER ===== */
+.timer {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 1.4rem;
+  font-weight: bold;
+}
+
+/* ===== BUTTONS ===== */
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-top: 20px;
+}
+
+button {
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.start { background: #28a745; color: white; }
+.pause { background: #ffc107; }
+.reset { background: #dc3545; color: white; }
+.lap { background: #17a2b8; color: white; }
+
+button:hover {
+  transform: scale(1.05);
+}
+
+/* ===== LAPS ===== */
+.laps {
+  margin-top: 15px;
+  max-height: 120px;
+  overflow-y: auto;
+  text-align: left;
+  padding: 0;
+}
+
+.laps li {
+  list-style: none;
+  padding: 5px;
+  border-bottom: 1px solid rgba(255,255,255,0.2);
+  font-size: 13px;
+}
+
+body, .card, button {
+  transition: all 0.4s ease;
+}
+
+/* 🌞 LIGHT MODE */
+body.light {
+  background: 
+    linear-gradient(rgba(255,255,255,0.7), rgba(255,255,255,0.9)),
+    url("https://images.unsplash.com/photo-1518546305927-5a555bb7020d");
+
+  background-size: cover;
+  background-position: center;
+}
+
+body.light .card {
+  background: rgba(255, 255, 255, 0.7);
+  color: black;
+}
+
+body.light .progress-ring-bg {
+  stroke: rgba(0,0,0,0.2);
+}
+
+body.light .progress-ring-circle {
+  stroke: #0072ff;
+}
+
+body.light button {
+  color: black;
+}
+
+.theme-toggle {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  padding: 8px 12px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  background: rgba(255,255,255,0.2);
+  color: white;
+}
+
+body.light .theme-toggle {
+  background: rgba(0,0,0,0.1);
+  color: black;
+}
+
+.card {
+  position: relative;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(25px);
+  border-radius: 20px;
+  padding: 30px;
+  color: white;
+}
+
+@keyframes zoomBg {
+  0% { background-size: 100%; }
+  50% { background-size: 110%; }
+  100% { background-size: 100%; }
+}
+
+body {
+  animation: zoomBg 20s ease-in-out infinite;
+}

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <button class="theme-toggle" onclick="toggleTheme()">🌙</button>
+  <title>Advanced Stopwatch</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+  <div class="card">
+    <button class="theme-toggle" onclick="toggleTheme()">🌙</button>
+    <h1>⏱️ Stopwatch</h1>
+
+    <!-- 🔵 Progress Ring -->
+    <div class="progress-container">
+      <svg class="progress-ring" width="220" height="220">
+        <circle class="progress-ring-bg" cx="110" cy="110" r="100"></circle>
+        <circle class="progress-ring-circle" cx="110" cy="110" r="100"></circle>
+      </svg>
+
+      <div class="timer" id="display">00:00:00:00</div>
+    </div>
+
+    <!-- 🔘 Buttons -->
+    <div class="buttons">
+      <button class="start" onclick="start()">Start</button>
+      <button class="pause" onclick="pause()">Pause</button>
+      <button class="reset" onclick="reset()">Reset</button>
+      <button class="lap" onclick="lap()">Lap</button>
+    </div>
+
+    <!-- 🏁 Laps -->
+    <ul class="laps" id="laps"></ul>
+
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
